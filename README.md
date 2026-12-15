@@ -18,6 +18,34 @@ Python · TensorFlow / Keras · NumPy · OpenCV · Matplotlib
 ## Data
 [Oxford-IIIT Pet Dataset](https://www.robots.ox.ac.uk/~vgg/data/pets/): 37 cat and dog breeds with pixel-level trimap annotations.
 
+## Code
+A clean reimplementation (2026) of the coursework method, written with AI assistance. It is not the originally submitted code, and no accuracy numbers are claimed for it until it has been trained.
+
+```
+unet/model.py     U-Net: 4 encoder levels, bottleneck, 4 decoder levels with skip connections
+unet/data.py      Oxford-IIIT Pet loading, trimap -> binary mask, augmentation
+unet/losses.py    BCE + Dice loss, IoU metric
+train.py          training with checkpointing, LR scheduling, early stopping
+predict.py        image / ground truth / prediction overlay figure
+tests/            unit tests (model shapes, mask conversion, IoU, augmentation)
+```
+
+### How it works
+1. Each trimap (pet / background / border) becomes a binary mask: pet and border = 1, background = 0.
+2. Images are resized to 128×128, normalised, and augmented with flips, 90° rotations and zoom.
+3. The encoder halves the resolution and doubles the filters at each level; the decoder upsamples and concatenates the matching encoder features (skip connections) to recover sharp boundaries.
+4. A sigmoid output gives a per-pixel pet probability, trained with binary cross-entropy + Dice loss.
+5. Evaluation reports pixel accuracy and IoU on the test split.
+
+### Run
+```bash
+pip install -r requirements.txt
+python train.py --epochs 20          # downloads the dataset on first run
+python predict.py --model unet_pets.keras
+pytest tests
+```
+A free Google Colab GPU trains this in about 15 minutes.
+
 ## Documents
 - [Project proposal](docs/project-proposal.pdf)
 - [Scientific poster](docs/poster.pdf)
