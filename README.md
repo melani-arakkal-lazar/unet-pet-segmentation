@@ -1,24 +1,35 @@
-# Pet (Cat & Dog) Segmentation with U-Net
+<p align="center"><img src="assets/banner.svg" alt="U-Net pet segmentation" width="100%"></p>
 
-Pixel-wise segmentation of cats and dogs from their background with a U-Net trained on the Oxford-IIIT Pet Dataset.
+> Pixel-wise segmentation of cats and dogs from their background with a U-Net trained on the Oxford-IIIT Pet Dataset.
 
-## Goal
+## 🐾 The problem
 Separate the pet from the background accurately despite variations in pose, lighting, fur texture and background clutter, using limited labelled data.
 
-## Methods
+## 🧬 Method
+
+```mermaid
+flowchart LR
+    I[Image 128×128×3] --> E1[Encoder 32] --> E2[64] --> E3[128] --> E4[256] --> B[Bottleneck 512]
+    B --> D4[Decoder 256] --> D3[128] --> D2[64] --> D1[32] --> M[Pet mask]
+    E1 -. skip .-> D1
+    E2 -. skip .-> D2
+    E3 -. skip .-> D3
+    E4 -. skip .-> D4
+```
+
 - U-Net encoder-decoder: contracting path for feature extraction, expanding path for localisation, skip connections for fine boundary detail
 - Image preprocessing and mask generation
 - Data augmentation: rotation, flipping, scaling
 - Evaluation with Intersection over Union (IoU) and pixel accuracy
 - Visualisation of predicted masks as overlays against ground truth
 
-## Tools
+## 🧰 Stack
 Python · TensorFlow / Keras · NumPy · OpenCV · Matplotlib
 
-## Data
+## 🗂️ Data
 [Oxford-IIIT Pet Dataset](https://www.robots.ox.ac.uk/~vgg/data/pets/): 37 cat and dog breeds with pixel-level trimap annotations.
 
-## Code
+## 💻 Code
 A clean reimplementation (2026) of the coursework method, written with AI assistance. It is not the originally submitted code, and no accuracy numbers are claimed for it until it has been trained.
 
 ```
