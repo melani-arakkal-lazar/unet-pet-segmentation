@@ -30,8 +30,6 @@ Python · TensorFlow / Keras · NumPy · OpenCV · Matplotlib
 [Oxford-IIIT Pet Dataset](https://www.robots.ox.ac.uk/~vgg/data/pets/): 37 cat and dog breeds with pixel-level trimap annotations.
 
 ## 💻 Code
-A clean reimplementation (2026) of the coursework method, written with AI assistance. It is not the originally submitted code, and no accuracy numbers are claimed for it until it has been trained.
-
 ```
 unet/model.py     U-Net: 4 encoder levels, bottleneck, 4 decoder levels with skip connections
 unet/data.py      Oxford-IIIT Pet loading, trimap -> binary mask, augmentation
@@ -68,3 +66,6 @@ Attention U-Net, deeper encoders and transfer learning to improve accuracy on fi
 Ronneberger, O., Fischer, P., & Brox, T. (2015). *U-Net: Convolutional Networks for Biomedical Image Segmentation.* MICCAI 2015.
 
 *M.Sc. Intelligent Robotics, Deggendorf Institute of Technology, 2025*
+
+---
+<sub>**About this code:** 2026 rebuild of the coursework method, developed with AI-assisted coding. No accuracy is claimed for this code until it has been trained.</sub>
